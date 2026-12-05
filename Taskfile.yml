@@ -59,7 +59,7 @@ tasks:
     cmds:
     - task: default
 
-  react:getpull-image:
+  getpull-image:
     desc: "Télécharge les images Docker définies dans le docker-compose.yml"
     silent: true
     cmds:
@@ -67,7 +67,7 @@ tasks:
       vars:
         COMPOSE_FILE: "{{.DOCKERCOMPOSEFILE}}"
 
-  react:deploy:
+  deploy:
     desc: "Déploie les stacks Docker définies dans les fichiers docker-compose"
     silent: true
     cmds:
@@ -76,7 +76,7 @@ tasks:
         COMPOSE_FILE: "{{.DOCKERCOMPOSEFILE}}"
         STACK_NAME: "{{.STACK_NAME}}"
 
-  react:waiting:
+  waiting:
     desc: "Attend que les services soient opérationnels"
     silent: true
     cmds:
@@ -85,7 +85,7 @@ tasks:
         CONTAINERS: "www"
         STACK_NAME: "{{.STACK_NAME}}"
 
-  react:ls:
+  ls:
     desc: "Liste les stacks et services Docker"
     silent: true
     cmds:
@@ -97,23 +97,30 @@ tasks:
     desc: "Crée une nouvelle application react dans le dossier apps"
     silent: true
     cmds:
-    - CI=true npx create-react-app apps --template typescript
+    - if [ ! -d apps ]; then CI=true npx create-react-app apps --template typescript; fi
 
-  react:exec:
+  exec:
     desc: "Exécute une commande dans un conteneur en cours d'exécution"
     silent: true
     cmds:
-    - task: react:getpull-image
+    - task: getpull-image
     - task: create:apps
-    - task: react:deploy
-    - task: react:waiting
-    - task: react:ls
+    - task: deploy
+    - task: waiting
+    - task: ls
 
-  react:bash:
+  bash:
     desc: "Ouvre un shell bash dans le conteneur www"
     silent: true
     cmds:
     - task: docker:stack:shell
       vars:
-        STACK_NAME: "react"
+        STACK_NAME: "{{.PROJECT_NAME}}"
         SERVICE_NAME: "www"
+
+  remove:
+    desc: "Remove stack {{.PROJECT_NAME}}"
+    cmds:
+    - task: docker:stack:remove
+      vars:
+        STACK_NAME: "{{.PROJECT_NAME}}"

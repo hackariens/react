@@ -49,8 +49,16 @@ task create:apps
 ## Launch
 
 ``` sh
-task react:exec
+task exec
 ```
+
+## Git hooks
+
+```sh
+git config core.hooksPath .githooks
+```
+
+Pre-commit runs `task lint:all`.
 
 ## Author
 
