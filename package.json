@@ -1,6 +1,6 @@
 {
   "name": "@hackariens/react",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Templates pour la création d'un nouveau projet react",
   "scripts": {
     "release": "release-it"
