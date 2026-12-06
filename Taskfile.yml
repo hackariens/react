@@ -20,15 +20,6 @@ vars:
   DOCKERCOMPOSEFILE: '{{.DOCKERCOMPOSEFILE | default "docker-compose-lampy.yml"}}'
 
 tasks:
-  bash:
-    desc: "Ouvre un shell bash dans le conteneur www"
-    silent: true
-    cmds:
-    - task: docker:stack:shell
-      vars:
-        STACK_NAME: "{{.STACK_NAME}}"
-        SERVICE_NAME: "www"
-
   create:apps:
     desc: "Crée une nouvelle application react dans le dossier apps"
     silent: true
@@ -114,6 +105,15 @@ tasks:
     - task: docker:stack:remove
       vars:
         STACK_NAME: "{{.STACK_NAME}}"
+
+  shell:
+    desc: "Ouvre un shell shell dans le conteneur www"
+    silent: true
+    cmds:
+    - task: docker:stack:shell
+      vars:
+        STACK_NAME: "{{.STACK_NAME}}"
+        SERVICE_NAME: "www"
 
   waiting:
     desc: "Attend que les services soient opérationnels"
