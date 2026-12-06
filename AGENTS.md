@@ -22,7 +22,7 @@ app generated into `apps/` (gitignored).
 - `task lint:all`: YAML + MD + actionlint + compose config.
 - `task create:apps`: CRA TypeScript into `apps/` if absent.
 - `task exec`: pull, create apps, deploy, wait, list.
-- `task bash`: shell in `www`. `task remove`: remove stack.
+- `task shell`: shell in `www`. `task remove`: remove stack.
 - `npm run release`: release-it (needs `main`; lint hook).
 
 ## Verification
